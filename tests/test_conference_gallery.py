@@ -19,12 +19,18 @@ class GalleryParser(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.tiles = []
+        self.downloads = []
+        self.items = []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "a" and values.get("class") == "photo-tile":
             self.tiles.append(values)
+        if tag == "a" and values.get("class") == "photo-download-link":
+            self.downloads.append(values)
+        if tag == "div" and values.get("class") == "photo-item":
+            self.items.append(values)
 
 
 class ConferenceGalleryTests(unittest.TestCase):
@@ -64,6 +70,17 @@ class ConferenceGalleryTests(unittest.TestCase):
         self.assertEqual(sum("hidden" not in tile for tile in parser.tiles), 88)
         self.assertEqual(len({tile["data-lightbox-group"] for tile in parser.tiles}), 8)
         self.assertTrue(all(tile["href"] == tile["data-lightbox-src"] for tile in parser.tiles))
+
+    def test_direct_hd_buttons_match_viewer_downloads_and_share_pagination(self):
+        section = {"id": "albums", "type": "photo_albums", "data": {"collection": "conference_photos"}}
+        parser = GalleryParser(build_site.render_photo_albums("../../", section))
+        self.assertEqual(len(parser.items), 433)
+        self.assertEqual(sum("hidden" not in item for item in parser.items), 88)
+        expected = [tile["data-lightbox-download"] for tile in parser.tiles if "data-lightbox-download" in tile]
+        self.assertEqual([button["href"] for button in parser.downloads], expected)
+        self.assertEqual(len(parser.downloads), 428)
+        self.assertTrue(all(button["target"] == "_blank" for button in parser.downloads))
+        self.assertTrue(all("data-lightbox-src" not in button for button in parser.downloads))
 
     def test_home_is_an_archive_entry_not_a_countdown(self):
         home = next(page for page in self.bundle["pages"] if page["id"] == "home")

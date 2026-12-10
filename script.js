@@ -162,7 +162,7 @@ if (lightboxLinks.length) {
   lightbox.innerHTML = `
     <button class="lightbox-close" type="button" aria-label="Close image preview"><span aria-hidden="true">×</span></button>
     <div class="lightbox-download-panel" hidden>
-      <a class="lightbox-download" target="_blank" rel="noopener noreferrer"><span class="lightbox-download-icon" aria-hidden="true"></span>Download HD photo</a>
+      <a class="lightbox-download" target="_blank" rel="noopener noreferrer" title="Open high-resolution photo on Google Drive"><span class="lightbox-download-icon" aria-hidden="true"></span>Download HD photo</a>
       <span class="lightbox-download-info"></span>
     </div>
     <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">
@@ -357,7 +357,11 @@ document.querySelectorAll("[data-photo-album]").forEach((album) => {
   if (!button) return;
   button.addEventListener("click", () => {
     const next = tiles.filter((tile) => tile.hidden).slice(0, 12);
-    next.forEach((tile) => { tile.hidden = false; });
+    next.forEach((tile) => {
+      tile.hidden = false;
+      const item = tile.closest(".photo-item");
+      if (item) item.hidden = false;
+    });
     const visible = tiles.filter((tile) => !tile.hidden).length;
     if (count) count.textContent = `${visible} of ${tiles.length} photos`;
     button.hidden = visible === tiles.length;

@@ -9508,6 +9508,7 @@ main .memory-teaser .section-heading p:not(.eyebrow) {
   background: var(--surface);
 }
 
+.photo-item[hidden],
 .photo-tile[hidden],
 .photo-album-footer button[hidden],
 .lightbox-nav[hidden] {
@@ -9521,6 +9522,41 @@ main .memory-teaser .section-heading p:not(.eyebrow) {
   object-fit: cover;
   object-position: center 40%;
   transition: transform 180ms ease;
+}
+
+.photo-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-download-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #efb72e;
+  border-radius: 6px;
+  background: #efb72e;
+  color: #071827;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.photo-download-link:hover,
+.photo-download-link:focus-visible {
+  background: #ffd46a;
+}
+
+.photo-download-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .photo-tile:hover img {
@@ -9583,7 +9619,7 @@ body.lightbox-open .back-to-top {
   left: 18px;
   display: grid;
   gap: 8px;
-  max-width: calc(100vw - 100px);
+  width: min(300px, calc(100vw - 96px));
   color: #fff;
 }
 
@@ -9594,22 +9630,26 @@ body.lightbox-open .back-to-top {
 .lightbox-download {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  width: fit-content;
-  padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #efb72e;
   border-radius: 6px;
-  font-size: 14px;
-  font-weight: 750;
+  color: #071827;
+  font-size: 15px;
+  font-weight: 800;
   line-height: 1.3;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: #efb72e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: background-color 160ms ease;
 }
 
 .lightbox-download:hover,
 .lightbox-download:focus-visible {
-  background: rgba(255, 255, 255, 0.24);
+  background: #ffd46a;
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
