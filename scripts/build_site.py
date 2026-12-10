@@ -2995,18 +2995,16 @@ def render_photo_albums(prefix: str, section: dict[str, object]) -> str:
             download = downloads.get(photo["id"], {})
             download_url = str(download.get("url", ""))
             download_attrs = ""
-            download_button = ""
             if urlparse(download_url).scheme == "https" and urlparse(download_url).netloc:
                 dimensions = f"{int(download['width']):,} × {int(download['height']):,} px · " if download.get('width') and download.get('height') else "HD · "
                 size = f"{dimensions}{int(download['bytes']) / 1_000_000:.1f} MB"
                 download_attrs = f' data-lightbox-download="{escape(download_url, quote=True)}" data-lightbox-download-info="{escape(size, quote=True)}"'
-                download_button = f'<a class="photo-download-link" href="{escape(download_url, quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Download HD photo {photo_index} from {title}" title="Open high-resolution photo on Google Drive"><span class="lightbox-download-icon" aria-hidden="true"></span><span>Download HD</span></a>'
-            tiles.append(f'''<div class="photo-item"{hidden}><a class="photo-tile" href="{full_src}" data-lightbox-src="{full_src}"{download_attrs}
+            tiles.append(f'''<a class="photo-tile" href="{full_src}" data-lightbox-src="{full_src}"{download_attrs}
               data-lightbox-group="ich2026-{album_id}" data-lightbox-caption="{escape(caption, quote=True)}"
               data-lightbox-alt="{escape(caption, quote=True)}" aria-label="Open {escape(caption, quote=True)}"{hidden}>
               <img src="{img(prefix, str(photo['thumbnail']))}" alt="{escape(caption, quote=True)}"
                 width="{int(photo['thumbnail_width'])}" height="{int(photo['thumbnail_height'])}" loading="lazy" decoding="async">
-              <span class="photo-tile-number" aria-hidden="true">{photo_index:02d}</span></a>{download_button}</div>''')
+              <span class="photo-tile-number" aria-hidden="true">{photo_index:02d}</span></a>''')
         more = f'<button class="button button-outline" type="button" data-album-more aria-controls="photos-{album_id}">Show more photos</button>' if len(photos) > 12 else ""
         album_sections.append(f'''<section class="photo-album" id="{album_id}" data-photo-album aria-labelledby="title-{album_id}">
           <header class="photo-album-heading"><div><p class="eyebrow">{album_index:02d} / {len(albums):02d} · {escape(str(album['date']))}</p><h3 id="title-{album_id}">{title}</h3></div>
@@ -3018,7 +3016,7 @@ def render_photo_albums(prefix: str, section: dict[str, object]) -> str:
     html = f'''<section id="albums" class="section conference-albums"><div class="section-shell">
       <div class="section-heading compact"><p class="eyebrow">{escape(str(data.get('eyebrow', '')))}</p><h2>{escape(str(data.get('heading', '')))}</h2><p>{total} photographs · {len(albums)} albums · Puerto Varas, Chile</p></div>
       <nav class="album-index" aria-label="Photo albums">{''.join(index_links)}</nav>{''.join(album_sections)}
-      <noscript><style>.photo-item[hidden]{{display:flex}} .photo-tile[hidden]{{display:block}} [data-album-more], [data-album-count]{{display:none}}</style></noscript>
+      <noscript><style>.photo-tile[hidden]{{display:block}} [data-album-more], [data-album-count]{{display:none}}</style></noscript>
       </div></section>'''
     return mark_content_section(html, section)
 
